@@ -19,10 +19,6 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
     heapq.heappush(abiertos, (h_inicio, h_inicio, next (contador),0,inicio))
     while abiertos:
         f_actual, h_actual, _, coste_actual, actual = heapq.heappop(abiertos)
-        if coste_actual > g[actual]:
-            continue
-        if actual in cerrados:
-            continue
         
         if actual[0] == destino:
             ruta = _reconstruir_camino(padres, actual)
